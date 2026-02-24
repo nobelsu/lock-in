@@ -4,7 +4,6 @@ import { useRouter } from "expo-router";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-
 export default function HomePage() {
     const colorScheme = useColorScheme();
 
@@ -15,19 +14,19 @@ export default function HomePage() {
     const lost = 80;
     const activityData = [
         {
-            id: 0,
+            id: "activity_0",
             amt: 5,
             person: "Sarah",
             reason: "Failed Instagram limit",
         },
         {
-            id: 1,
+            id: "activity_1",
             amt: -5,
             person: "Mike",
             reason: "Failed TikTok limit",
         },
         {
-            id: 2,
+            id: "activity_2",
             amt: 5,
             person: "Mike",
             reason: "Failed Twitter limit",
@@ -41,14 +40,21 @@ export default function HomePage() {
                 <View style={{backgroundColor: Colors[colorScheme ?? "light"].primary, position: "absolute", right: 24, height: 45, width: 45, borderRadius: 23, }}></View>
             </View> 
             <ScrollView style={{flex: 1, paddingHorizontal: 24,}}>
-                <TouchableOpacity style={{height: 180, width: "100%", backgroundColor: Colors[colorScheme ?? "light"].primary, borderRadius: 20, marginBottom: 24, padding: 20,}}>
-                    <View style={{flex: 1, justifyContent: "center", gap: 12,}}>
-                        <Text style={{color: Colors["light"].text, fontWeight: 500, fontSize: 16,}}>Account Balance</Text>
-                        <Text style={{color: Colors["light"].text, fontWeight: 600, fontSize: 38,}}>${balance}</Text>
-                        <Text style={{color: Colors["light"].textMuted, fontWeight: 500, fontSize: 14,}}>Tap to withdraw</Text>
+                <View style={{width: "100%", backgroundColor: Colors[colorScheme ?? "light"].bg, borderRadius: 20, marginBottom: 20, padding: 24, borderWidth: 0.5, borderColor: Colors[colorScheme ?? "light"].border, flexDirection: "row",}}>
+                    <View style={{flex: 1, justifyContent: "center", gap: 4,}}>
+                        <Text style={{color: Colors[colorScheme ?? "light"].textMuted, fontWeight: 500, fontSize: 15,}}>Your tokens</Text>
+                        <Text style={{color: Colors[colorScheme ?? "light"].text, fontWeight: 600, fontSize: 50,}}>{balance}</Text>
                     </View>
-                </TouchableOpacity>
-                <View style={{height: 200, width: "100%", backgroundColor: Colors[colorScheme ?? "light"].bg, borderRadius: 20, marginBottom: 24, padding: 20,}}>
+                    <View style={{flex: 1, justifyContent: "center", gap: 14, alignItems: "center"}}>
+                        <TouchableOpacity style={{height: 54, width: "90%", backgroundColor: Colors[colorScheme ?? "light"].bgLight, borderRadius: 25, borderWidth: 0.5, borderColor: Colors[colorScheme ?? "light"].border, justifyContent: "center", alignItems: "center"}}>
+                            <Text style={{color: Colors[colorScheme ?? "light"].text, fontWeight: 600, fontSize: 16,}}>History</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity style={{height: 54, width: "90%", backgroundColor: Colors[colorScheme ?? "light"].primary, borderRadius: 25, justifyContent: "center", alignItems: "center"}}>
+                            <Text style={{color: Colors["light"].text, fontWeight: 600, fontSize: 16,}}>Cash Out</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+                {/* <View style={{height: 200, width: "100%", backgroundColor: Colors[colorScheme ?? "light"].bg, borderRadius: 20, marginBottom: 24, padding: 20,}}>
                     <View style={{flex: 1, justifyContent: "center", gap: 16,}}>
                         <Text style={{color: Colors[colorScheme ?? "light"].text, fontWeight: 600, fontSize: 20,}}>Profit & Loss</Text>
                         <View style={{flexDirection: "row", width: "100%",}}>
@@ -89,23 +95,30 @@ export default function HomePage() {
                             </View>
                         </View>
                     </View> 
-                </View>
+                </View> */}
 
-                <View style={{width: "100%", flexDirection: "row", gap: 16, marginBottom: 24,}}>
-                    <TouchableOpacity 
-                        onPress={(() => {router.navigate("/duels")})}
-                        style={{flex: 1, aspectRatio: 2.4, borderRadius: 12, backgroundColor: Colors[colorScheme ?? "light"].primary, justifyContent: "center", alignItems: "center"}}>
-                        <Text style={{color: Colors["light"].text, fontWeight: 500, fontSize: 16,}}>Duels</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity 
-                        onPress={(() => {router.navigate("/friends")})}
-                        style={{flex: 1, aspectRatio: 2.4, borderRadius: 12, backgroundColor: Colors[colorScheme ?? "light"].bg, justifyContent: "center", alignItems: "center"}}>
-                        <Text style={{color: Colors[colorScheme ?? "light"].text, fontWeight: 500, fontSize: 16,}}>Friends</Text>
-                    </TouchableOpacity>
-                </View>
-
-                <View style={{height: 300, width: "100%", backgroundColor: Colors[colorScheme ?? "light"].bg, borderRadius: 20, padding: 20, justifyContent: "center",}}>
-                    <Text style={{color: Colors[colorScheme ?? "light"].text, fontSize: 20, fontWeight: 600, marginBottom: 16,}}>Recent Activity</Text>
+                <View style={{ width: "100%", backgroundColor: Colors[colorScheme ?? "light"].bg, borderRadius: 20, padding: 24, justifyContent: "center", borderWidth: 0.5, borderColor: Colors[colorScheme ?? "light"].border, }}>
+                    <View style={{width: "100%", gap: 18, marginBottom: 22,}}>
+                        <View style={{width: "100%", justifyContent: "center", }}>
+                            <Text style={{fontSize: 18, fontWeight: 600, color: Colors[colorScheme ?? "light"].text}}>This Month</Text>
+                        </View>
+                        <View style={{width: "100%", flexDirection: "row"}}>
+                            <View style={{flex: 1, gap: 6, justifyContent: "center",}}>
+                                <Text style={{color: Colors[colorScheme ?? "light"].textMuted, fontSize: 14 , fontWeight: 500, }}>Earned</Text>
+                                <Text style={{color: Colors[colorScheme ?? "light"].positive, fontSize: 20, fontWeight: 600, }}>+$245</Text>
+                            </View>
+                            <View style={{flex: 1, gap: 6, justifyContent: "center",}}>
+                                <Text style={{color: Colors[colorScheme ?? "light"].textMuted, fontSize: 14, fontWeight: 500, }}>Lost</Text>
+                                <Text style={{color: Colors[colorScheme ?? "light"].negative, fontSize: 20, fontWeight: 600, }}>-$80</Text>
+                            </View>
+                            <View style={{flex: 1, gap: 6, justifyContent: "center",}}>
+                                <Text style={{color: Colors[colorScheme ?? "light"].textMuted, fontSize: 14, fontWeight: 500, }}>Net</Text>
+                                <Text style={{color: Colors[colorScheme ?? "light"].positive, fontSize: 20, fontWeight: 600, }}>+$165</Text>
+                            </View>
+                        </View>
+                    </View>
+                    <View style={{borderWidth: 0.4, width: "100%", borderColor: Colors[colorScheme ?? "light"].border, marginBottom: 20,}}></View>
+                    <Text style={{color: Colors[colorScheme ?? "light"].textMuted, fontSize: 14, fontWeight: 500, marginBottom: 2,}}>Recent activity</Text>
                     {activityData.map((item) => { return (
                         <View key={item.id} style={{flexDirection: "row", height: 54, justifyContent: "center", marginTop: 16,}}> 
                             <View style={{flex: 3, gap: 5}}>
@@ -113,7 +126,7 @@ export default function HomePage() {
                                 <Text style={{color: Colors[colorScheme ?? "light"].textMuted}}>{item.reason}</Text>
                             </View>
                             <View style={{flex: 1, justifyContent: "center", height: "100%", alignItems: "flex-end"}}>
-                                <Text style={{color: item.amt > 0 ? Colors[colorScheme ?? "light"].positive : Colors[colorScheme ?? "light"].negative, fontSize: 18, fontWeight: 500,}}>{item.amt > 0 ? "+" : "-"}${Math.abs(item.amt)}</Text>
+                                <Text style={{color: item.amt > 0 ? Colors[colorScheme ?? "light"].positive : Colors[colorScheme ?? "light"].negative, fontSize: 16, fontWeight: 500,}}>{item.amt > 0 ? "+" : "-"}${Math.abs(item.amt)}</Text>
                             </View>
                         </View>
                     )})}

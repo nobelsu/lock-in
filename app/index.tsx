@@ -12,7 +12,7 @@ export default function HomePage() {
         <SafeAreaView style={{flex: 1, backgroundColor: Colors[colorScheme ?? "light"].bgDark, alignItems: "center", justifyContent: "center"}}>
             <View style={{alignItems: "center", paddingHorizontal: 24, width: "100%", gap: 12, marginTop: 28,}}>
                 <TouchableOpacity style={{height: 54, width: "100%", backgroundColor: Colors[colorScheme ?? "light"].primary, borderRadius: 18, justifyContent: "center", alignItems: "center",}} onPress={() => {
-                    router.navigate("/register");
+                    router.navigate("/auth");
                 }}>
                     <Text style={{color: Colors[colorScheme ?? "light"].bgDark, fontWeight: 600, fontSize: 16,}}>Get started</Text>
                 </TouchableOpacity>

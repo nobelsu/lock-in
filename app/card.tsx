@@ -17,7 +17,7 @@ export default function CardPage() {
     const [useBorderCvv, setUseBorderCvv] = useState<boolean>(false);
 
     function handleCard() {
-        router.navigate("/home")
+        router.navigate("/(tabs)/home")
     }
 
     return(

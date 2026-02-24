@@ -18,3 +18,10 @@ export const duelsPending = [
         id: "pending_1",
     }
 ]
+
+export const friends = [
+    {
+        name: "Sarah Johnson",
+        tagLine: "sarahj"
+    }
+]
